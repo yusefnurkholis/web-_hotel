@@ -1,0 +1,3 @@
+import {ReactNode} from "react";
+export function PageTitle({eyebrow,title,desc}:{eyebrow:string;title:string;desc?:string}){return <div style={{marginBottom:30}}><div className="eyebrow">{eyebrow}</div><h1 className="serif" style={{fontSize:"clamp(30px,4vw,44px)",fontWeight:400,margin:"10px 0"}}>{title}</h1>{desc&&<p className="muted" style={{margin:0,lineHeight:1.7}}>{desc}</p>}</div>}
+export function Pill({children,tone="gold"}:{children:ReactNode;tone?:"gold"|"green"|"gray"}){const map={gold:{background:"#f4eedf",color:"#94713c"},green:{background:"#e5f2ea",color:"#32734c"},gray:{background:"#eeefef",color:"#646b6e"}};return <span style={{...map[tone],borderRadius:99,fontSize:10,padding:"5px 10px",fontWeight:700}}>{children}</span>}

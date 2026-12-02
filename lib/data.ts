@@ -1,0 +1,11 @@
+export type Room={id:string;name:string;type:string;price:number;capacity:number;image:string;amenities:string[];description:string};
+export type Guest={id:string;name:string;email:string;phone:string};
+export type Booking={id:string;guest:string;roomId:string;checkIn:string;checkOut:string;guests:number;total:number;status:string;payment:string};
+export const initialRooms:Room[]=[
+{id:"R-101",name:"Deluxe Garden",type:"Deluxe",price:1250000,capacity:2,image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",amenities:["King bed","Garden view","Breakfast"],description:"Kamar lapang dengan suasana taman yang menenangkan."},
+{id:"R-202",name:"Ocean Suite",type:"Suite",price:2450000,capacity:2,image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",amenities:["King bed","Ocean view","Bathtub"],description:"Suite elegan dengan pemandangan laut yang memukau."},
+{id:"R-303",name:"The Residence",type:"Villa",price:4200000,capacity:4,image:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=85",amenities:["Private pool","Living room","Breakfast"],description:"Privasi penuh dalam hunian tropis dengan kolam pribadi."},
+{id:"R-104",name:"Arunika Premier",type:"Premier",price:1750000,capacity:2,image:"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85",amenities:["King bed","City view","Lounge access"],description:"Kenyamanan modern dengan detail yang dirancang cermat."}];
+export const initialGuests:Guest[]=[{id:"G-001",name:"Nadia Putri",email:"nadia@email.com",phone:"0812-3456-7890"},{id:"G-002",name:"Rizky Pratama",email:"rizky@email.com",phone:"0813-2222-3333"}];
+export const initialBookings:Booking[]=[{id:"AR-2401",guest:"Nadia Putri",roomId:"R-202",checkIn:"2026-12-08",checkOut:"2026-12-11",guests:2,total:7350000,status:"Confirmed",payment:"Paid"},{id:"AR-2402",guest:"Rizky Pratama",roomId:"R-101",checkIn:"2026-12-12",checkOut:"2026-12-14",guests:2,total:2500000,status:"Pending",payment:"Unpaid"}];
+export const formatIDR=(n:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
